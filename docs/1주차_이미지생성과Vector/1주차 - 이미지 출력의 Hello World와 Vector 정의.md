@@ -5,7 +5,7 @@
 가로축이 왼쪽 -> 오른쪽으로 진행될수록 R의 값이 높아져 Red가 강하게 표현되고,
 세로축이 위 -> 아래로 진행될수록 G의 값이 높아져 Green이 강하게 표현될 것 입니다.
 두 값이 섞이는 지점은 Yellow(Red + Green) 이 표현되며 아래와 같이 출력됩니다.
-![[img-1.01-first-ppm-image.png]]
+![](img-1.01-first-ppm-image.png)
 
 #### Vector란?
 Vector는 방향과 크기를 나타내는 용어로 숫자의 나열로 표현 가능합니다.
@@ -18,9 +18,9 @@ Scala는 Vector와 함께 알아야 하는 개념으로 오직 크기만 표합�
 방향 Vector는 두 지점가의 상대적인 변화([2,1] 지점에서 [3,5] 지점으로 [+1, +4] 만큼 떨어져있다)를 표현합니다.
 위치 Vector는 해당 좌표에 표현되는 점으로서 Vector연산의 적용을 받아 다양한 랜더링 연산에 활용 됩니다.
 e.g. Scaling, Dot Product
-![[Pasted image 20261128155743.png]]
+![](Pasted%20image%2020261128155743.png)
 
-![[Pasted image 20261128160455.png]]
+![](Pasted%20image%2020261128160455.png)
 
 #### Vector의 연산
 - Vector와 Scala 곱
@@ -45,15 +45,15 @@ e.g. Scaling, Dot Product
 - 단위 Vector
 	- 단위 Vector는 Vector의 크기를 1로 만들어 방향정보만 남긴 Vector를 의미한다.
 	- Vector의 각 구성요소를 Vector의 길이로 나누어준다.
-	  ![[Pasted image 20261128163311.png]]
+	  ![](Pasted%20image%2020261128163311.png)
 
 - Vector의 내적
 	- 다른 Vector끼리의 곱셈
-	- 내적공식![[Pasted image 20261129002432.png]]
+	- 내적공식![](Pasted%20image%2020261129002432.png)
 	- 내적이 Cos 세타만 사용해도 되는 이유
 		- 내적에서 Vector는 길이가 중요하지 않기 때문에 단위 길이를 1로 만들어도 된다.
 		- 길이가 1이되고 방향만 남으면 아래와 같이 Cos 만 남는다.
-		- ![[Pasted image 20261129004125.png]]
+		- ![](Pasted%20image%2020261129004125.png)
 		  - Cos 세타는 삼각함수에 따라 (-1 ~ +1) 범위의 값이 된다.
 		  - ArcCos함수에 Cos 세타 값을 넣으면 각도(degree) 가 나온다.
 	- 삼각함수 역시 비싼 연산이기 때문에 사칙연산만(a x c + b x d)으로 내적을 구하는게 유리하다.
