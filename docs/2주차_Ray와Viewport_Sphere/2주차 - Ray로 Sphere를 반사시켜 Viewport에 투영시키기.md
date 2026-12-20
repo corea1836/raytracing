@@ -56,7 +56,7 @@ A에서 B로 향하는 Vector는 B(x, y, z) - A(x, y, z) 입니다. 카메라가
 
 ### 4. Sphere Hit
 Camera에서 쏜 Ray가 Sphere에 부딫혔는지 판단해보겠습니다.  
-원점Camera)에서 Viewport의 셀 하나씩 순회하면서 셀의 중심으로 Ray를 쏩니다.  
+원점Camera에서 Viewport의 셀 하나씩 순회하면서 셀의 중심으로 Ray를 쏩니다.  
 Camera 중심 -> 픽셀 중심이 Ray의 방향이 됩니다.  
 ```c++
 for (int j = 0; j < imageHeight; j++) 
