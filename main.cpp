@@ -1,24 +1,68 @@
 #include <iostream>
 
+#include "utils/Camera.h"
 #include "utils/Color.h"
+#include "utils/HittableList.h"
+#include "utils/Ray.h"
+#include "utils/RtWeekend.h"
+#include "utils/Sphere.h"
+#include "utils/Vector3.h"
+#include "utils/Hittable.h"
+
+double HitSphere(const Point3& center, double radius, const Ray& ray)
+{
+    Vec3 originToCenter = center - ray.Origin();
+    auto a = Dot(ray.Direction(), ray.Direction());
+    auto b = -2.0 * Dot(ray.Direction(), originToCenter);
+    auto c = Dot(originToCenter, originToCenter) - radius * radius;
+    auto discriminant = b * b - 4 * a * c;
+
+    if (discriminant < 0.0)
+    {
+        return -1.0;
+    }
+    return (-b - sqrt(discriminant)) / (2.0 * a);
+}
+
+Color RayColor(const Ray& ray, const Hittable& world)
+{
+    HitRecord hitRecord;
+    if (world.Hit(ray, Interval(0.0, Infinity), hitRecord))
+    {
+        return 0.5 * (hitRecord.Normal + Color(1.0, 1.0, 1.0));
+    }
+
+    Vector3 unitDirection = UnitVector(ray.Direction());
+    auto a = 0.5 * (unitDirection.Y() + 1.0);
+
+    return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+    // auto t = HitSphere(Point3(0, 0, -1), 0.5, ray);
+    // if (t > 0.0)
+    // {
+    //     Vec3 surfaceNormal = UnitVector(ray.At(t) - Vec3(0.0, 0.0, -1.0));
+    //     return 0.5 * Color(
+    //         surfaceNormal.X() + 1.0,
+    //         surfaceNormal.Y() + 1.0,
+    //         surfaceNormal.Z() + 1.0
+    //     );
+    // }
+    //
+    // Vec3 unitDirection = UnitVector(ray.Direction());
+    // auto a = 0.5 * (unitDirection.Y() + 1.0);
+    //
+    // return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+}
 
 int main()
 {
-    int ImageWidth = 256;
-    int ImageHeight = 256;
+    HittableList world;
+    world.Add(std::make_shared<Sphere>(Point3(0.0, 0.0, -1.0), 0.5));
+    world.Add(std::make_shared<Sphere>(Point3(0.0, -100.5, -1.0), 100.0));
 
-    std::cout << "P3\n" << ImageWidth << ' ' << ImageHeight << "\n256\n";
+    Camera camera;
 
-    for (int j = 0; j < ImageHeight; j++)
-    {
-        std::clog << "\rScanlines remaining: " << (ImageHeight - j) << ' ' << std::flush;
-        for (int i = 0; i < ImageWidth; i++)
-        {
-            auto PixelColor = Color(double(i)/(ImageWidth-1), double(j)/(ImageHeight-1), 0);
-            WriteColor(std::cout, PixelColor);
-        }
-    }
+    camera.aspectRatio = 16.0 / 9.0;
+    camera.imageWidth = 400;
 
-    std::clog << "\rDone.                \n";
-    return 0;
+    camera.Render(world);
 }
