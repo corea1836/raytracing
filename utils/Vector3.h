@@ -49,6 +49,15 @@ struct Vector3
         return mElements[0] * mElements[0] + mElements[1] * mElements[1] + mElements[2] * mElements[2];
     }
 
+    bool NearZero() const
+    {
+        auto threshold = 1e-8;
+
+        return (std::fabs(mElements[0]) < threshold)
+        && (std::fabs(mElements[1]) < threshold)
+        && (std::fabs(mElements[2]) < threshold);
+    }
+
     static Vector3 Random()
     {
         return Vector3(RandomDouble(), RandomDouble(), RandomDouble());
@@ -147,5 +156,10 @@ inline Vector3 RandomOnHemisphere(const Vector3& normal)
     }
 
     return -unitSphereDirection;
+}
+
+inline Vector3 Reflect(const Vector3& v, const Vector3& n)
+{
+    return v - 2.0 * Dot(v, n) * n;
 }
 #endif //VEC3_H
