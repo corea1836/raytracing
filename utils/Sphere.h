@@ -22,9 +22,9 @@ public:
     {
         Vec3 originToCenter = mCenter - ray.Origin();
 
-        auto a = ray.Direction().LengthSqaured();
+        auto a = ray.Direction().LengthSquared();
         auto h = Dot(ray.Direction(), originToCenter);
-        auto c = originToCenter.LengthSqaured() - mRadius * mRadius;
+        auto c = originToCenter.LengthSquared() - mRadius * mRadius;
 
         auto discriminant = h * h - a * c;
         if (discriminant < 0.0)
