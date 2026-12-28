@@ -8,4 +8,7 @@ add_executable(cudaStart main.cpp
         utils/HittableList.h
         utils/RtWeekend.h
         utils/Interval.h
-        utils/Camera.h)
+        utils/Camera.h
+        utils/Material.h
+        utils/Metal.h
+)

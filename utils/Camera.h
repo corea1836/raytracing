@@ -3,7 +3,9 @@
 #define CAMERA_H
 #include <iostream>
 
+#include "Color.h"
 #include "Hittable.h"
+#include "Material.h"
 #include "Vector3.h"
 
 class Camera
@@ -11,6 +13,8 @@ class Camera
 public:
     double aspectRatio = 1.0;
     int imageWidth = 100;
+    int samplesPerPixel = 10;
+    int maxDepth = 10;
 
     void Render(const Hittable& world)
     {
@@ -28,16 +32,15 @@ public:
 
             for (int pixelIndex = 0; pixelIndex < imageWidth; pixelIndex++)
             {
-                auto pixelCenter =
-                    mPixel00Location
-                    + (pixelIndex * mPixelDeltaU)
-                    + (scanlineIndex * mPixelDeltaV);
+                Color pixelColor(0.0, 0.0, 0.0);
 
-                auto rayDirection = pixelCenter - mCenter;
-                Ray ray(mCenter, rayDirection);
+                for (int sampleIndex = 0; sampleIndex < samplesPerPixel; sampleIndex++)
+                {
+                    Ray ray = GetRay(pixelIndex, scanlineIndex);
+                    pixelColor += RayColor(ray, maxDepth, world);
+                }
 
-                Color pixelColor = RayColor(ray, world);
-                WriteColor(std::cout, pixelColor);
+                WriteColor(std::cout, mPixelSamplesScale * pixelColor);
             }
         }
 
@@ -48,6 +51,8 @@ private:
     {
         mImageHeight = static_cast<int>(imageWidth / aspectRatio);
         mImageHeight = (mImageHeight < 1) ? 1 : mImageHeight;
+
+        mPixelSamplesScale = 1.0 / static_cast<double>(samplesPerPixel);
 
         mCenter = Point3(0.0, 0.0, 0.0);
 
@@ -70,13 +75,46 @@ private:
         mPixel00Location = viewportUpperLeft + 0.5 * (mPixelDeltaU + mPixelDeltaV);
     }
 
-    Color RayColor(const Ray& ray, const Hittable& world) const
+    Ray GetRay(int pixelIndex, int scanlineIndex) const
     {
+        auto offset = SampleSquare();
+
+        auto pixelSample =
+            mPixel00Location
+        + ((pixelIndex + offset.X()) * mPixelDeltaU)
+        + ((scanlineIndex + offset.Y()) * mPixelDeltaV);
+
+        auto rayOrigin = mCenter;
+        auto rayDirection = pixelSample - rayOrigin;
+
+        return Ray(rayOrigin, rayDirection);
+    }
+
+    Vec3 SampleSquare() const
+    {
+        return Vec3(RandomDouble() - 0.5, RandomDouble() - 0.5, 0.0);
+    }
+
+    Color RayColor(const Ray& ray, int depth, const Hittable& world) const
+    {
+        if (depth <= 0)
+        {
+            return Color(0.0, 0.0, 0.0);
+        }
+
         HitRecord hitRecord;
 
-        if (world.Hit(ray, Interval(0.0, Infinity), hitRecord))
+        if (world.Hit(ray, Interval(0.001, Infinity), hitRecord))
         {
-            return 0.5 * (hitRecord.Normal + Color(1.0, 1.0, 1.0));
+            Ray scattered;
+            Color attenuation;
+
+            if (hitRecord.material->Scatter(ray, hitRecord, attenuation, scattered))
+            {
+                return attenuation * RayColor(scattered, depth - 1, world);
+            }
+
+            return Color(0.0, 0.0, 0.0);
         }
 
         Vec3 unitDirection = UnitVector(ray.Direction());
@@ -87,6 +125,8 @@ private:
     }
 
     int mImageHeight = 0;
+    double mPixelSamplesScale = 1.0;
+
     Point3 mCenter;
     Point3 mPixel00Location;
     Vec3 mPixelDeltaU;
