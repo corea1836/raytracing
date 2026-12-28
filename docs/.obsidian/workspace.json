@@ -11,10 +11,14 @@
             "id": "cd0bbf205291b796",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "4주차_안티알리아싱/4주차 - 안티알리아싱.md",
+                "mode": "preview",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "새 탭"
+              "title": "4주차 - 안티알리아싱"
             }
           }
         ]
@@ -79,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 209.42578125
   },
   "right": {
     "id": "25d7e079e511b4f9",
@@ -184,7 +188,7 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "b44f98028fc0ac23",
+  "active": "cd0bbf205291b796",
   "lastOpenFiles": [
     "5주차_확산재질",
     "1주차_이미지생성과Vector/Pasted image 20261128160455.png",
