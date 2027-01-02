@@ -5,6 +5,8 @@
 #include "Ray.h"
 #include "Vector3.h"
 
+class Material;
+
 class HitRecord
 {
 public:
@@ -16,6 +18,7 @@ public:
 
     Point3 P;
     Vec3 Normal;
+    std::shared_ptr<Material> material;
     double T;
     bool bFrontFace;
 };

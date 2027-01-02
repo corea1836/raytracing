@@ -8,9 +8,10 @@
 class Sphere : public Hittable
 {
 public:
-    Sphere(const Point3& center, double radius)
+    Sphere(const Point3& center, double radius, const std::shared_ptr<Material>& material)
         : mCenter(center)
         , mRadius(fmax(0.0, radius))
+        , mMaterial(material)
     {
     }
 
@@ -22,9 +23,9 @@ public:
     {
         Vec3 originToCenter = mCenter - ray.Origin();
 
-        auto a = ray.Direction().LengthSqaured();
+        auto a = ray.Direction().LengthSquared();
         auto h = Dot(ray.Direction(), originToCenter);
-        auto c = originToCenter.LengthSqaured() - mRadius * mRadius;
+        auto c = originToCenter.LengthSquared() - mRadius * mRadius;
 
         auto discriminant = h * h - a * c;
         if (discriminant < 0.0)
@@ -50,11 +51,14 @@ public:
         Vec3 outwardNormal = (hitRecord.P - mCenter) / mRadius;
         hitRecord.SetFaceNormal(ray, outwardNormal);
 
+        hitRecord.material = mMaterial;
+
         return true;
     }
 private:
     Point3 mCenter;
     double mRadius;
+    std::shared_ptr<Material> mMaterial;
 };
 
 #endif //SPHERE_H
