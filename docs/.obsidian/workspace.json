@@ -4,21 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "d444b0455d501fe1",
+        "id": "808ea5491252d4cf",
         "type": "tabs",
         "children": [
           {
-            "id": "1ccff0dc96b135e8",
+            "id": "cd0bbf205291b796",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "3주차_표면법선과다중객체/3주차 - 표면법선과 다중객체.md",
+                "file": "5주차_DiffuseMaterial/5주차 - Diffuse Material과 Recursive Ray Tracing.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "3주차 - 표면법선과 다중객체"
+              "title": "5주차 - Diffuse Material과 Recursive Ray Tracing"
             }
           }
         ]
@@ -83,7 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 209.42578125
   },
   "right": {
     "id": "25d7e079e511b4f9",
@@ -188,26 +191,34 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "1ccff0dc96b135e8",
+  "active": "cd0bbf205291b796",
   "lastOpenFiles": [
-    "3주차_표면법선과다중객체/images/Pasted image 20261220121718.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261220121525.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261220121326.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261219173634.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261219162346.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261218094457.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261217180054.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261217175745.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261217154734.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261214224855.png",
-    "3주차_표면법선과다중객체/images/Pasted image 20261214224610.png",
-    "3주차_표면법선과다중객체/images",
+    "5주차_DiffuseMaterial/images/Pasted image 20270102175527.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20270102172524.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20270102172042.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20270102171832.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20270102170428.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20261231070725.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20261230232304.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20261230230344.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20261230184718.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20261230183947.png",
+    "5주차_DiffuseMaterial/images/Pasted image 20261230114936.png",
+    "5주차_DiffuseMaterial/images",
     "2주차_Ray와Viewport_Sphere/2주차 - Ray로 Sphere를 반사시켜 Viewport에 투영시키기.md",
+    "5주차_DiffuseMaterial/5주차 - Diffuse Material과 Recursive Ray Tracing.md",
     "3주차_표면법선과다중객체/3주차 - 표면법선과 다중객체.md",
-    "image.ppm",
-    "3주차_표면법선과다중객체",
-    "2주차_Ray와Viewport_Sphere/images",
     "1주차_이미지생성과Vector/1주차 - 이미지 출력의 Hello World와 Vector 정의.md",
-    "2주차_Ray와Viewport_Sphere"
+    "5주차_DiffuseMaterial",
+    "무제.md",
+    "image.ppm",
+    "5주차_",
+    "4주차_안티알리아싱/4주차 - 안티알리아싱.md",
+    "5주차_DiffuseMaterial",
+    "1주차_이미지생성과Vector/images",
+    "4주차_안티알리아싱/images",
+    "3주차_표면법선과다중객체/images",
+    "3주차_표면법선과다중객체",
+    "2주차_Ray와Viewport_Sphere/images"
   ]
 }
