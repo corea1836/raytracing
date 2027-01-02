@@ -66,3 +66,6 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Obsidian window layout
+docs/.obsidian/workspace.json
